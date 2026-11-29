@@ -67,4 +67,4 @@ Alles, was in keinen der bereits genannten Abschnitte fällt, findet sich dann i
 Die Abschnitte, die danach kommen, werden in eigenständigen Dokumenten beschrieben und wären:
 - **dependencies** Alle Abhängigkeiten der Anwendung werden hier aufgeführt.
 - **build/plugins** Die Plugins mit ihrer Konfiguration finden sich in diesem Bereich
-- **profiles** In dem Projekt nutze ich auch ein Profil zur Erstellung von Images.
+- **profiles** Das Profil fatjar bündelt die Anwendung und ihre Abhängigkeiten in einem JAR.

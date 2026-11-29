@@ -24,27 +24,17 @@ Um das Projekt zu bereinigen, kannst Du
 ```./mvnw clean```
 aufrufen.
 
-### Übersetzen der Anwendung (Ohne ein Image zur Weitergabe zu bauen)
+### Anwendung und Image bauen
 
-Um die Anwendung zu übersetzen kannst Du aufrufen:
-```./mvnw package```
+`./mvnw clean package`
 
-### Bau des Images zur Weitergabe
-
-Um das Image zu bauen, rufst du einfach Maven mit dem Profil Image und dem
-Ziel install auf:
-```./mvnw -Dimage install```
-
-**Wichtig** Du kannst nicht das JavaFX Plugin mit dem Ziel javafx:jlink verwenden,
-da dieses Plugin zwingend eine Modulbeschreibung für das Projekt und alle
-Abhängigkeiten erfordert.
+[App-Image](ImageCreation.md)
 
 ### Komplette Übersetzung des Projekts incl. Dokumentation
 Mit dem folgenden Befehl lässt sich das ganze Projekt von grundauf neu übersetzen incl.
 der Erstellung der HTML Dokumentation des Projektes:
-```./mvnw -Dimage clean install site```
+```./mvnw clean install site```
 
-- **-Dimage** aktiviert das Profil image, das für den Bau des Application Images zuständig ist
 - **clean** Mit dem Ziel clean wird am Anfang alles, was bereits ggf. schon an Übersetzungen vorhanden ist, entfernt wird.
 - **install** Durch install wird das ganze Projekt gebaut incl. Unit Tests, statischer Codeanalyse, ...
 - **site** Es wird die Dokumentation des Projektes gebaut.

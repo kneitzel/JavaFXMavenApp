@@ -5,6 +5,9 @@ package de.kneitzel;
  * taking care os Classloader Requirements of JavaFX. (Important when starting from inside NetBeans!)
  */
 public class Main {
+    /** Creates the classpath launcher. */
+    public Main() {}
+
     /**
      * Additional main methode to start Application.
      * @param args Commandline Arguments.

@@ -20,26 +20,16 @@ are using Windows then please replace the ./mvnw with mvnw only.
 To clean up the project, call
 ```./mvnw clean```
 
-### build the application (Without building the application image)
+### Build the application and image
 
-To build the application, maven / the maven wrapper can be used. Simply do a
-```./mvnw package```
-to build the application.
-(simply call mvnw instead of ./mvnw on windows!)
+`./mvnw clean package`
 
-### Build the Image
-
-To build the image, the profile Image must be used:
-```./mvnw -Dimage install```
-
-**Important** You cannot build an image using the javafx plugin. The javafx plugin requires that you build a modular
-Java application and all dependencies providing a module description.
+[App-Image](ImageCreation.md)
 
 ### complete build including documentation
 To build the complete project from scratch and build all parts possible, you could use the following command:
-```./mvnw -Dimage clean install site```
+```./mvnw clean install site```
 
-- **-Dimage** activates the profile image that is responsible to build the application image
 - **clean** cleans everything of previous builds.
 - **install** build the project (compile, build jar file, ...)
 - **site** creates the html documentation of the project

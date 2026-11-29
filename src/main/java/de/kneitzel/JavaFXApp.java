@@ -11,6 +11,9 @@ import javafx.stage.Stage;
  * This class extends {@link Application} and overrides the {@code start} method to set up and display the main window.
  */
 public class JavaFXApp extends Application {
+    /** Creates the application instance launched by JavaFX. */
+    public JavaFXApp() {}
+
 
 	/**
      * Starts the JavaFX application by setting up and displaying the main window.

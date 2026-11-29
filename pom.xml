@@ -31,9 +31,8 @@
         <maven.compiler.release>${java.version}</maven.compiler.release>
 
         <!-- Dependency versions -->
-        <javafx.version>27.0.1</javafx.version>
+        <javafx.version>27.0.1.1</javafx.version>
         <jetbrains.annotations.version>26.1.0</jetbrains.annotations.version>
-        <jpackage.asm.version>9.11.1</jpackage.asm.version>
         <junit.version>6.1.3</junit.version>
         <lombok.version>1.18.48</lombok.version>
         <mockito.version>5.24.0</mockito.version>
@@ -42,10 +41,9 @@
         <!-- Plugin versions -->
         <codehaus.version.plugin>2.25.2</codehaus.version.plugin>
         <javafx.maven.plugin>0.0.8</javafx.maven.plugin>
-        <jpackage.maven.plugin>0.1.5</jpackage.maven.plugin>
+        <maven.antrun.plugin>3.2.0</maven.antrun.plugin>
         <maven.clean.plugin>3.5.0</maven.clean.plugin>
         <maven.compiler.plugin>3.16.0</maven.compiler.plugin>
-        <maven.dependency.plugin>3.11.0</maven.dependency.plugin>
         <maven.deploy.plugin>3.2.0</maven.deploy.plugin>
         <maven.enforcer.plugin>3.7.0</maven.enforcer.plugin>
         <maven.install.plugin>3.2.0</maven.install.plugin>
@@ -297,6 +295,46 @@
                     <mainClass>${main.class}</mainClass>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-antrun-plugin</artifactId>
+                <version>${maven.antrun.plugin}</version>
+                <executions>
+                    <execution>
+                        <id>package-application-image</id>
+                        <phase>package</phase>
+                        <goals><goal>run</goal></goals>
+                        <configuration>
+                            <target>
+                                <property name="image.input" location="${project.build.directory}/jpackage-input"/>
+                                <property name="image.output" location="${project.build.directory}/image"/>
+                                <delete dir="${image.input}"/>
+                                <mkdir dir="${image.input}"/>
+                                <copy file="${project.build.directory}/${project.build.finalName}.jar" todir="${image.input}"/>
+                                <copy todir="${image.input}" flatten="true">
+                                    <restrict>
+                                        <path refid="maven.runtime.classpath"/>
+                                        <type type="file"/>
+                                    </restrict>
+                                </copy>
+                                <delete dir="${image.output}"/>
+                                <condition property="jpackage" value="${java.home}/bin/jpackage.exe" else="${java.home}/bin/jpackage">
+                                    <os family="windows"/>
+                                </condition>
+                                <exec executable="${jpackage}" failonerror="true">
+                                    <arg value="--type"/><arg value="app-image"/>
+                                    <arg value="--name"/><arg value="${appName}"/>
+                                    <arg value="--input"/><arg value="${image.input}"/>
+                                    <arg value="--dest"/><arg value="${image.output}"/>
+                                    <arg value="--main-jar"/><arg value="${project.build.finalName}.jar"/>
+                                    <arg value="--main-class"/><arg value="${main.class}"/>
+                                    <arg value="--java-options"/><arg value="--enable-native-access=ALL-UNNAMED"/>
+                                </exec>
+                            </target>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 
@@ -367,96 +405,9 @@
 
     <profiles>
 
-        <!-- Profile that adds JLink and JPackage runs.
-
-             Add -Pimage or -Dimage to use this profile.
-             -->
+        <!-- Legacy invocations still select this profile; packaging is now part of the default lifecycle. -->
         <profile>
             <id>image</id>
-            <activation>
-                <property>
-                    <name>image</name>
-                </property>
-            </activation>
-            <build>
-                <plugins>
-                    <!-- Copy dependencies -->
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-dependency-plugin</artifactId>
-                        <version>${maven.dependency.plugin}</version>
-                        <executions>
-                            <!-- erstmal Abhängigkeiten für den Class-Path kopieren -->
-                            <execution>
-                                <id>copy-dependencies</id>
-                                <phase>package</phase>
-                                <goals>
-                                    <goal>copy-dependencies</goal>
-                                </goals>
-                                <configuration>
-                                    <outputDirectory>${project.build.directory}/modules</outputDirectory>
-                                    <includeScope>runtime</includeScope>
-                                    <overWriteReleases>false</overWriteReleases>
-                                    <overWriteSnapshots>false</overWriteSnapshots>
-                                    <overWriteIfNewer>true</overWriteIfNewer>
-                                </configuration>
-                            </execution>
-
-                            <!-- dazu noch das Projekt-JAR -->
-                            <execution>
-                                <id>copy</id>
-                                <phase>install</phase>
-                                <goals>
-                                    <goal>copy</goal>
-                                </goals>
-                                <configuration>
-                                    <outputDirectory>${project.build.directory}/modules</outputDirectory>
-                                    <artifactItems>
-                                        <artifactItem>
-                                            <groupId>${project.groupId}</groupId>
-                                            <artifactId>${project.artifactId}</artifactId>
-                                            <version>${project.version}</version>
-                                            <type>${project.packaging}</type>
-                                            <destFileName>${project.build.finalName}.jar</destFileName>
-                                        </artifactItem>
-                                    </artifactItems>
-                                    <overWriteIfNewer>true</overWriteIfNewer>
-                                </configuration>
-                            </execution>
-                        </executions>
-                    </plugin>
-
-                    <plugin>
-                        <groupId>com.github.akman</groupId>
-                        <artifactId>jpackage-maven-plugin</artifactId>
-                        <version>${jpackage.maven.plugin}</version>
-                        <dependencies>
-                            <!-- Read JavaFX's Java 25 module descriptors. -->
-                            <dependency>
-                                <groupId>org.ow2.asm</groupId>
-                                <artifactId>asm</artifactId>
-                                <version>${jpackage.asm.version}</version>
-                            </dependency>
-                        </dependencies>
-                        <configuration>
-                            <name>${appName}</name>
-                            <type>IMAGE</type>
-                            <javaoptions>--enable-native-access=ALL-UNNAMED</javaoptions>
-                            <mainclass>${main.class}</mainclass>
-                            <input>${project.build.directory}/modules</input>
-                            <mainjar>${jar.filename}.jar</mainjar>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <phase>install</phase>
-                                <goals>
-                                    <goal>jpackage</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                </plugins>
-            </build>
         </profile>
 
         <!-- Profile to build a fat jar

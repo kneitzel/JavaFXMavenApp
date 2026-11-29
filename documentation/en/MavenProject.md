@@ -69,4 +69,4 @@ or other plugins later during development.
 The following blocks will be described in detail later:
 - **dependencies** with a list of all dependencies.
 - **build/plugins** with all plugins used by this project, including their configuration.
-- **profiles** We are using a profile. That way, we do not build the image every time we build the project.
+- **profiles** The fatjar profile builds an additional distribution. The standard package phase builds the application image.

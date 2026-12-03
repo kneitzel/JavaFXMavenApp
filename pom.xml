@@ -307,7 +307,7 @@
                         <configuration>
                             <target>
                                 <property name="image.input" location="${project.build.directory}/jpackage-input"/>
-                                <property name="image.output" location="${project.build.directory}/image"/>
+                                <property name="image.output" location="${project.build.directory}/app"/>
                                 <delete dir="${image.input}"/>
                                 <mkdir dir="${image.input}"/>
                                 <copy file="${project.build.directory}/${project.build.finalName}.jar" todir="${image.input}"/>

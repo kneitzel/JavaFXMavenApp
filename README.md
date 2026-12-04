@@ -25,3 +25,7 @@ Maven downloads JavaFX 27.0.1.1 and its platform libraries. [JavaFX 27 requires 
 **Important: ChatGPT was utilized to generate the documentation based on 
 predefined content specifications, as it represents the fastest way to produce 
 comprehensive documentation.**
+
+## License
+
+This project is licensed under the [MIT License](LICENSE.md). Earlier versions were published under the Unlicense.

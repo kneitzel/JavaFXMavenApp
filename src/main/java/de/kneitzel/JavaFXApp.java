@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 /**
  * The main application class for a JavaFX-based desktop application.
@@ -27,6 +28,16 @@ public class JavaFXApp extends Application {
 			FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("MainWindow.fxml"));
 			Parent root = fxmlLoader.load();
 			primaryStage.setScene(new Scene(root));
+			String viewport = getParameters().getNamed().get(BrowserViewport.ARGUMENT);
+			if (viewport != null) {
+				BrowserViewport initialSize = BrowserViewport.parse(viewport);
+				if (initialSize == null) {
+					throw new IllegalArgumentException("Invalid browser viewport: " + viewport);
+				}
+				primaryStage.initStyle(StageStyle.UNDECORATED);
+				initialSize.applyTo(primaryStage);
+				BrowserViewport.followBrowser(primaryStage);
+			}
 			primaryStage.show();
 		} catch (Exception ex) {
 			System.out.println("Exception: " + ex.getMessage());

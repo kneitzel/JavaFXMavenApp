@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaFX App</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./launcher.mjs"></script>
+</head>
+<body>
+  <main id="app" aria-label="JavaFX application"></main>
+  <div id="startup">
+    <p id="status" role="status">Loading the browser launcher…</p>
+    <progress id="progress" max="1" aria-label="Startup progress"></progress>
+    <p id="elapsed" aria-hidden="true">Elapsed 0:00</p>
+    <button id="restart" type="button" hidden>Restart app</button>
+  </div>
+</body>
+</html>

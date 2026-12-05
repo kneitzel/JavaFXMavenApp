@@ -1,6 +1,6 @@
 # Quick Start
 
-Install JDK 25, set `JAVA_HOME` to that JDK, and check it with `./mvnw -v`. The wrapper supplies Maven; a separate Maven installation must be at least 3.9.11. Maven downloads JavaFX 27.0.1 and its platform libraries.
+Install JDK 25, set `JAVA_HOME` to that JDK, and check it with `./mvnw -v`. The wrapper supplies Maven; a separate Maven installation must be at least 3.9.11. Maven downloads JavaFX 27.0.1.1 and its platform libraries.
 
 - Simply download a zip file of this project and unzip it somewhere on your computer
 - open the pom.xml and change the settings at the start of the document to fit with your project
@@ -24,7 +24,7 @@ To clean up the project, call
 
 `./mvnw clean package`
 
-[App-Image](ImageCreation.md)
+[App-Image](ImageCreation.md) · [Browser bundle with unkernel](BrowserBundle.md)
 
 ### complete build including documentation
 To build the complete project from scratch and build all parts possible, you could use the following command:

@@ -1,0 +1,1 @@
+-Xmx192m -XX:TieredStopAtLevel=1 -Dprism.order=sw

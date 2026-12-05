@@ -1,0 +1,6 @@
+89c325ad86007216c4f07e7879105559fac5facb20e48853a8f97f65b3d02c0f  https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/27.0.1/javafx-base-27.0.1-linux-aarch64.jar
+91d69781fa3d5c50e1c628a0e155b6f0409e3416fcdda887caa23f17cf8d8f80  https://repo.maven.apache.org/maven2/org/openjfx/javafx-controls/27.0.1/javafx-controls-27.0.1-linux-aarch64.jar
+c22ac68ec84ad8ffb8815fa213282700b10bc790ea4719dfaf0b4a1245743d63  https://repo.maven.apache.org/maven2/org/openjfx/javafx-fxml/27.0.1/javafx-fxml-27.0.1-linux-aarch64.jar
+21b06697e7f9370b960f15a8b117e8acff7e439584dbc1e6ab463c60d1b8dcf4  https://repo.maven.apache.org/maven2/org/openjfx/javafx-graphics/27.0.1/javafx-graphics-27.0.1-linux-aarch64.jar
+7b96e112be136f1b7e2e9d2e122dc5a208c08395d5ce6d95f16ba0125c357a61  https://repo.maven.apache.org/maven2/us/hebi/graalvm/jfx-static-feature/1.2/jfx-static-feature-1.2.jar
+7e718b3f6a4066a3a5d9f44b44eb80ace1bf84ea2d496ea686c8bc67328ce332  https://repo.maven.apache.org/maven2/us/hebi/graalvm/jfx-static-libs/27.0.1-1/jfx-static-libs-27.0.1-1.jar

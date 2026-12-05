@@ -4,6 +4,16 @@ set -euo pipefail
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 target=$1
 app_name=$2
+aot=${3:-false}
+slim=${4:-false}
+native=${5:-false}
+app_jar=${6:-}
+main_class=${7:-}
+
+if [[ $slim == true && $aot != true ]]; then
+    echo 'Build the compact AOT variant with both -Dunkernel.aot=true and -Dunkernel.slim=true.' >&2
+    exit 1
+fi
 
 if [[ $(uname -s) != Linux || $(uname -m) != aarch64 || $EUID != 0 ]]; then
     echo 'Build the unkernel profile in the Linux ARM64 builder container from the README.' >&2
@@ -13,6 +23,10 @@ fi
 app_image="$target/app/$app_name"
 if [[ ! -x "$app_image/bin/$app_name" ]]; then
     echo "Missing jpackage launcher: $app_image/bin/$app_name" >&2
+    exit 1
+fi
+if [[ $native == true && ! -x ${GRAALVM_HOME:-}/bin/native-image ]]; then
+    echo 'Build the unkernel-native profile in the native-builder container.' >&2
     exit 1
 fi
 
@@ -32,6 +46,26 @@ fetch() {
         mv -f -- "$work/$file" "$cache/$file"
     fi
 }
+
+if [[ $native == true ]]; then
+    native_jars=("$app_jar")
+    # Keep application dependencies and substitute the matched StaticFX/JavaFX set.
+    for dependency in "$app_image/lib/app/"*.jar; do
+        case ${dependency##*/} in
+            "${app_jar##*/}"|javafx-*.jar|jdk-jsobject-*.jar) continue ;;
+        esac
+        native_jars+=("$dependency")
+    done
+    while read -r sha256 url; do
+        file=${url##*/}
+        fetch "$file" "$sha256" "$url"
+        native_jars+=("$cache/$file")
+    done < "$here/native-dependencies.txt"
+    printf -v native_classpath '%s:' "${native_jars[@]}"
+    "$GRAALVM_HOME/bin/native-image" --exact-reachability-metadata -march=compatibility \
+        -J-Xmx2400m --parallelism=2 "-H:ConfigurationFileDirectories=$here/native" \
+        -cp "${native_classpath%:}" -o "$work/javafxapp-native" "$main_class"
+fi
 
 fetch "debian-$unkernel_version.erofs" 3287d779063081d036e1e616ef0b41c601736ad46ad778ad048644a26eaa7450 \
     "https://github.com/pithings/unkernel/releases/download/v$unkernel_version/debian.erofs"
@@ -64,13 +98,61 @@ cp -a -- "$app_image/." "$root/opt/app/"
 chown -R 0:0 "$root/opt/app"
 ln -s -- "/opt/app/bin/$app_name" "$root/opt/javafx-launcher"
 install -m 755 -- "$here/launch-javafx" "$root/opt/launch-javafx"
+install -m 644 -- "$here/browser-java-options" "$root/opt/app/browser-java-options"
 chroot "$root" dpkg-query -W -f='${Package}\t${Version}\n' > "$staged/guest-packages.tsv"
 
 printf '%s\n' javafxapp > "$root/usr/lib/kw-distro"
-image_id=$(find "$root/opt/app" -type f -print0 | sort -z | xargs -0 sha256sum | sed "s|$root/opt/app/||" | sha256sum)
-printf 'javafxapp-%s\n' "${image_id:0:24}" > "$root/usr/lib/kw-image"
-mkfs.erofs -d1 -L kwroot -zzstd,level=6 "$staged/app.erofs" "$root"
-fsck.erofs "$staged/app.erofs"
+build_image() {
+    local output=$1 image_id
+    shift
+    image_id=$(cd "$root/opt/app" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum)
+    printf 'javafxapp-%s\n' "${image_id:0:24}" > "$root/usr/lib/kw-image"
+    mkfs.erofs -d0 -L kwroot -zzstd,level=6 "$@" "$output" "$root"
+    fsck.erofs "$output"
+}
+
+train_aot() {
+    install -m 644 -- "$here/browser-java-options" "$root/opt/app/browser-java-options"
+    rm -f -- "$root/opt/app/startup.aot"
+    bash "$here/train-aot.sh" "$root/opt/app" "$app_name" "$1"
+}
+
+use_aot() {
+    install -m 644 -- "$1/startup.aot" "$root/opt/app/startup.aot"
+    printf '%s -XX:AOTMode=on -XX:AOTCache=/opt/app/startup.aot\n' "$(cat "$here/browser-java-options")" \
+        > "$root/opt/app/browser-java-options"
+}
+
+build_image "$staged/app.erofs"
+if [[ $aot == true ]]; then
+    mkdir "$staged/cds" "$staged/aot"
+    train_aot "$work/training"
+    printf '%s -Xshare:on\n' "$(cat "$here/browser-java-options")" > "$root/opt/app/browser-java-options"
+    build_image "$staged/cds/app.erofs"
+    use_aot "$work/training"
+    build_image "$staged/aot/app.erofs"
+fi
+if [[ $slim == true || $native == true ]]; then
+    source "$here/slim-guest.sh"
+    trim_guest_utilities "$root"
+fi
+if [[ $slim == true ]]; then
+    mkdir "$staged/slim"
+    trim_javafx "$root/opt/app" "$app_name"
+    trim_runtime "$root/opt/app"
+    train_aot "$work/slim-training"
+    use_aot "$work/slim-training"
+    chroot "$root" dpkg-query -W -f='${Package}\t${Version}\n' > "$staged/slim/guest-packages.tsv"
+    build_image "$staged/slim/app.erofs" -C65536 -Efragments,ztailpacking
+fi
+if [[ $native == true ]]; then
+    mkdir "$staged/native"
+    rm -r -- "$root/opt/app"
+    rm -- "$root/opt/javafx-launcher"
+    install -D -m 755 "$work/javafxapp-native" "$root/opt/app/javafxapp-native"
+    chroot "$root" dpkg-query -W -f='${Package}\t${Version}\n' > "$staged/native/guest-packages.tsv"
+    build_image "$staged/native/app.erofs" -C65536 -Efragments,ztailpacking
+fi
 
 tar -xzf "$cache/unkernel-$unkernel_version.tgz" -C "$work/unkernel" --strip-components=1
 tar -xzf "$cache/wland-$wland_version.tgz" -C "$work/wland" --strip-components=1
@@ -82,6 +164,14 @@ cp -- "$work/wland/dist/"{client,clipboard,dnd,engine,input,link-stream,link-ws,
     "$work/wland/dist/wland.wasm" "$work/wland/LICENSE" "$staged/wland/"
 cp -- "$here/"{index.html,launcher.mjs,style.css} "$staged/"
 printf 'unkernel=%s\nwland=%s\n' "$unkernel_version" "$wland_version" > "$staged/versions.txt"
+for variant in cds aot slim native; do
+    if [[ -d "$staged/$variant" ]]; then
+        cp -a -- "$staged/"{index.html,launcher.mjs,style.css,unkernel,wland,versions.txt} "$staged/$variant/"
+        if [[ ! -f "$staged/$variant/guest-packages.tsv" ]]; then
+            cp -- "$staged/guest-packages.tsv" "$staged/$variant/"
+        fi
+    fi
+done
 (
     cd -- "$staged"
     find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS

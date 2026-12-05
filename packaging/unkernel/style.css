@@ -1,0 +1,40 @@
+html, body {
+  margin: 0;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+#app, #startup {
+  position: fixed;
+  inset: 0;
+}
+
+#startup:not([hidden]) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #f4f4f4;
+  color: #242424;
+  font: 1rem system-ui, sans-serif;
+  text-align: center;
+  padding: 1rem;
+}
+
+#status {
+  margin: 0 0 0.75rem;
+}
+
+#progress {
+  width: min(16rem, 80vw);
+}
+
+#elapsed {
+  margin: 0.5rem 0 0;
+  color: #525252;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#restart {
+  font: inherit;
+}

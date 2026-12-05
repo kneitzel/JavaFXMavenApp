@@ -1,6 +1,6 @@
 # Schnellstart
 
-Installiere JDK 25, setze `JAVA_HOME` auf dieses JDK und prüfe es mit `./mvnw -v`. Der Wrapper stellt Maven bereit; eine separate Maven-Installation muss mindestens Version 3.9.11 haben. Maven lädt JavaFX 27.0.1 und die Bibliotheken für Deine Plattform.
+Installiere JDK 25, setze `JAVA_HOME` auf dieses JDK und prüfe es mit `./mvnw -v`. Der Wrapper stellt Maven bereit; eine separate Maven-Installation muss mindestens Version 3.9.11 haben. Maven lädt JavaFX 27.0.1.1 und die Bibliotheken für Deine Plattform.
 
 - Lade einfach das Projekt als ZIP Datei von GitHub und entpacke es an einer 
 Stelle Deiner Wahl auf dem Computer.
@@ -28,7 +28,7 @@ aufrufen.
 
 `./mvnw clean package`
 
-[App-Image](ImageCreation.md)
+[App-Image](ImageCreation.md) · [Browser-Bundle mit unkernel](BrowserBundle.md)
 
 ### Komplette Übersetzung des Projekts incl. Dokumentation
 Mit dem folgenden Befehl lässt sich das ganze Projekt von grundauf neu übersetzen incl.

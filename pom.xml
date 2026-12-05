@@ -412,6 +412,34 @@
             <id>image</id>
         </profile>
 
+        <profile>
+            <id>unkernel</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>package-unkernel</id>
+                                <phase>verify</phase>
+                                <goals><goal>run</goal></goals>
+                                <configuration>
+                                    <target>
+                                        <exec executable="bash" failonerror="true">
+                                            <arg file="${project.basedir}/packaging/unkernel/build.sh"/>
+                                            <arg file="${project.build.directory}"/>
+                                            <arg value="${appName}"/>
+                                        </exec>
+                                    </target>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
         <!-- Profile to build a fat jar
 
              Add -Pfatjar or -Dfatjar to use this profile.

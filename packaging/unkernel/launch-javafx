@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+launcher=$(readlink /opt/javafx-launcher)
+# C1 reaches the first JavaFX frame sooner on the emulated ARM CPU.
+exec wland env GDK_BACKEND=x11 JAVA_TOOL_OPTIONS='-Xmx192m -XX:TieredStopAtLevel=1 -Dprism.order=sw' "$launcher" "$@"

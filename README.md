@@ -26,6 +26,12 @@ Maven downloads JavaFX 27.0.1.1 and its platform libraries. [JavaFX 27 requires 
 predefined content specifications, as it represents the fastest way to produce 
 comprehensive documentation.**
 
+## Run the application in unkernel
+
+The optional `unkernel` Maven profile builds the app as a static browser
+bundle in `target/unkernel/`. See the [English build and serving guide](documentation/en/BrowserBundle.md)
+or the [German guide](documentation/de/BrowserBundle.md).
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE.md). Earlier versions were published under the Unlicense.

@@ -31,6 +31,8 @@ comprehensive documentation.**
 The optional `unkernel` Maven profile builds the app as a static browser
 bundle in `target/unkernel/`. See the [English build and serving guide](documentation/en/BrowserBundle.md)
 or the [German guide](documentation/de/BrowserBundle.md).
+The optional `unkernel-native` profile also builds a GraalVM Native Image
+guest under `target/unkernel/native/`.
 
 ## License
 

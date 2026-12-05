@@ -1,0 +1,34 @@
+{
+  "reflection": [
+    {
+      "type": "de.kneitzel.JavaFXApp",
+      "methods": [{ "name": "<init>", "parameterTypes": [] }]
+    },
+    {
+      "type": "de.kneitzel.MainWindow",
+      "fields": [{ "name": "textField" }],
+      "methods": [
+        { "name": "<init>", "parameterTypes": [] },
+        { "name": "onButtonClick", "parameterTypes": ["javafx.event.ActionEvent"] }
+      ]
+    },
+    {
+      "type": "javafx.scene.control.Button",
+      "allPublicConstructors": true,
+      "allPublicMethods": true
+    },
+    {
+      "type": "javafx.scene.control.TextField",
+      "allPublicConstructors": true,
+      "allPublicMethods": true
+    },
+    {
+      "type": "javafx.scene.layout.AnchorPane",
+      "allPublicConstructors": true,
+      "allPublicMethods": true
+    }
+  ],
+  "resources": [
+    { "glob": "de/kneitzel/MainWindow.fxml" }
+  ]
+}

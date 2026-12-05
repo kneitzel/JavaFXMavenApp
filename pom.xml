@@ -17,6 +17,7 @@
         <link.name>${project.artifactId}</link.name>
         <launcher>${project.artifactId}</launcher>
         <appName>${project.artifactId}</appName>
+        <jpackage.app.version>1.0</jpackage.app.version>
         <main.class>de.kneitzel.Main</main.class>
         <java.version>25</java.version>
         <required.maven.version>3.9.11</required.maven.version>
@@ -324,6 +325,7 @@
                                 <exec executable="${jpackage}" failonerror="true">
                                     <arg value="--type"/><arg value="app-image"/>
                                     <arg value="--name"/><arg value="${appName}"/>
+                                    <arg value="--app-version"/><arg value="${jpackage.app.version}"/>
                                     <arg value="--input"/><arg value="${image.input}"/>
                                     <arg value="--dest"/><arg value="${image.output}"/>
                                     <arg value="--main-jar"/><arg value="${project.build.finalName}.jar"/>

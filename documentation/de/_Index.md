@@ -5,7 +5,6 @@
 ## Maven Projekt
 - [Übersicht über das Maven Projekt](MavenProject.md)
 - [Erzeugung eines Images](ImageCreation.md)
-- [Browser-Bundle mit unkernel](BrowserBundle.md)
 - [Überprüfung auf Updates](CheckUpdates.md)
 
 ## [Statische Codeanalyse](StaticCodeAnalysis.md)
@@ -15,3 +14,7 @@
 ## Sonstiges
 - Reporting
 - Lombok
+
+## Archivierte Versuche
+
+- [Browser-Bundle mit unkernel](BrowserBundle.md)

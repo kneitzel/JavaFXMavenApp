@@ -24,7 +24,7 @@ To clean up the project, call
 
 `./mvnw clean package`
 
-[App-Image](ImageCreation.md) · [Browser bundle with unkernel](BrowserBundle.md)
+[App-Image](ImageCreation.md)
 
 ### complete build including documentation
 To build the complete project from scratch and build all parts possible, you could use the following command:

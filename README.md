@@ -12,6 +12,13 @@ This projects includes multiple plugins:
 
 Verified on macOS (Apple Silicon) with OpenJDK 25.0.5.1 and the Maven wrapper.
 
+## Lombok example
+
+[MainWindow](src/main/java/de/kneitzel/MainWindow.java) uses `@Getter` to
+generate `getCounter()`, which the controller calls when refreshing the
+display. The FXML button handler updates the counter explicitly. Maven runs
+Lombok during compilation and includes the generated accessor in the Javadoc.
+
 ## Requirements
 
 Install JDK 25 and point `JAVA_HOME` at it. Run `./mvnw -v` to confirm Maven is using JDK 25. The wrapper supplies Maven; if you use your own installation, use Maven 3.9.11 or later.

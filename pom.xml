@@ -42,6 +42,7 @@
         <!-- Plugin versions -->
         <codehaus.version.plugin>2.25.2</codehaus.version.plugin>
         <javafx.maven.plugin>0.0.8</javafx.maven.plugin>
+        <lombok.maven.plugin>1.18.20.0</lombok.maven.plugin>
         <maven.antrun.plugin>3.2.0</maven.antrun.plugin>
         <maven.clean.plugin>3.5.0</maven.clean.plugin>
         <maven.compiler.plugin>3.16.0</maven.compiler.plugin>
@@ -274,9 +275,36 @@
             </plugin>
 
             <plugin>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok-maven-plugin</artifactId>
+                <version>${lombok.maven.plugin}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.projectlombok</groupId>
+                        <artifactId>lombok</artifactId>
+                        <version>${lombok.version}</version>
+                    </dependency>
+                </dependencies>
+                <configuration>
+                    <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
+                    <outputDirectory>${project.build.directory}/delombok</outputDirectory>
+                    <addOutputDirectory>false</addOutputDirectory>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>expand-api-for-javadoc</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>delombok</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>${maven.javadoc.plugin}</version>
+                <configuration>
+                    <sourcepath>${project.build.directory}/delombok</sourcepath>
+                </configuration>
                 <executions>
                     <execution>
                         <id>attach-javadocs</id>

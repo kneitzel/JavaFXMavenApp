@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TextField;
+import lombok.Getter;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -14,7 +15,12 @@ public class MainWindow implements Initializable {
     public MainWindow() {}
 
 
-    /** Number of button activations since this controller was created. */
+    /**
+     * Number of button activations since this controller was created.
+     *
+     * @return the current click count
+     */
+    @Getter
     private int counter = 0;
 
     /** Output field supplied by the FXML loader. */
@@ -29,7 +35,7 @@ public class MainWindow implements Initializable {
 
     /** Updates the text field after initialization or a button activation. */
     private void displayCounter() {
-        textField.setText("Click counter: " + counter);
+        textField.setText("Click counter: " + getCounter());
     }
 
     /**

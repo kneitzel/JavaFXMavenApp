@@ -1,7 +1,9 @@
 # JavaFX im Browser mit unkernel starten
 
-Das optionale Maven-Profil verpackt die JavaFX-Anwendung und ihre Linux-ARM64-
-Runtime in ein statisch auslieferbares Browser-Bundle. Beim Öffnen der Seite
+> Archivierter Versuch. Führe die folgenden Befehle im [damaligen Checkout](https://github.com/kneitzel/JavaFXMavenApp/tree/932f93c60d53dcfeaf3533c4f4d259dab08e1fa2) aus. Für die aktuelle Vorlage gilt die [Anleitung zum Desktop-App-Image](ImageCreation.md).
+
+Im Versuch verpackte ein Maven-Profil die JavaFX-Anwendung und ihre
+Linux-ARM64-Laufzeit in ein statisch auslieferbares Browser-Bundle. Beim Öffnen der Seite
 startet die Anwendung in einem Debian-Gast. Das JavaFX-Fenster füllt den
 Browserinhalt und folgt dessen Größe.
 

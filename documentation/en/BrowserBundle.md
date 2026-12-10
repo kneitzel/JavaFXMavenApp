@@ -1,7 +1,9 @@
 # Run JavaFX in the browser with unkernel
 
-The optional Maven profile packages the JavaFX application and its Linux ARM64
-runtime into a static browser bundle. Opening the page starts the application
+> Archived experiment. Reproduce the build from the [experimental checkout](https://github.com/kneitzel/JavaFXMavenApp/tree/932f93c60d53dcfeaf3533c4f4d259dab08e1fa2). For the current template, see [desktop application packaging](ImageCreation.md).
+
+The experiment used a Maven profile to package the JavaFX application and
+its Linux ARM64 runtime into a static browser bundle. Opening the page starts the application
 in a Debian guest. The app fills the viewport, and its JavaFX stage follows
 changes to the browser size.
 

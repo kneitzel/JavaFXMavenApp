@@ -18,11 +18,6 @@
         <launcher>${project.artifactId}</launcher>
         <appName>${project.artifactId}</appName>
         <jpackage.app.version>1.0</jpackage.app.version>
-        <jpackage.link.arguments></jpackage.link.arguments>
-        <unkernel.aot>false</unkernel.aot>
-        <unkernel.native>false</unkernel.native>
-        <unkernel.phase>none</unkernel.phase>
-        <unkernel.slim>false</unkernel.slim>
         <main.class>de.kneitzel.Main</main.class>
         <java.version>25</java.version>
         <required.maven.version>3.9.11</required.maven.version>
@@ -336,26 +331,6 @@
                                     <arg value="--main-jar"/><arg value="${project.build.finalName}.jar"/>
                                     <arg value="--main-class"/><arg value="${main.class}"/>
                                     <arg value="--java-options"/><arg value="--enable-native-access=ALL-UNNAMED"/>
-                                    <arg line="${jpackage.link.arguments}"/>
-                                </exec>
-                            </target>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>package-unkernel</id>
-                        <phase>${unkernel.phase}</phase>
-                        <goals><goal>run</goal></goals>
-                        <configuration>
-                            <target>
-                                <exec executable="bash" failonerror="true">
-                                    <arg file="${project.basedir}/packaging/unkernel/build.sh"/>
-                                    <arg file="${project.build.directory}"/>
-                                    <arg value="${appName}"/>
-                                    <arg value="${unkernel.aot}"/>
-                                    <arg value="${unkernel.slim}"/>
-                                    <arg value="${unkernel.native}"/>
-                                    <arg file="${project.build.directory}/${project.build.finalName}.jar"/>
-                                    <arg value="${main.class}"/>
                                 </exec>
                             </target>
                         </configuration>
@@ -435,34 +410,6 @@
         <!-- Legacy invocations still select this profile; packaging is now part of the default lifecycle. -->
         <profile>
             <id>image</id>
-        </profile>
-
-        <profile>
-            <id>unkernel</id>
-            <properties>
-                <unkernel.phase>verify</unkernel.phase>
-            </properties>
-        </profile>
-
-        <profile>
-            <id>unkernel-native</id>
-            <properties>
-                <unkernel.native>true</unkernel.native>
-                <unkernel.phase>verify</unkernel.phase>
-            </properties>
-        </profile>
-
-        <profile>
-            <id>unkernel-aot-runtime</id>
-            <activation>
-                <property>
-                    <name>unkernel.aot</name>
-                    <value>true</value>
-                </property>
-            </activation>
-            <properties>
-                <jpackage.link.arguments>--jlink-options "--strip-debug --no-header-files --no-man-pages"</jpackage.link.arguments>
-            </properties>
         </profile>
 
         <!-- Profile to build a fat jar

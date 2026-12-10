@@ -28,7 +28,7 @@ aufrufen.
 
 `./mvnw clean package`
 
-[App-Image](ImageCreation.md) · [Browser-Bundle mit unkernel](BrowserBundle.md)
+[App-Image](ImageCreation.md)
 
 ### Komplette Übersetzung des Projekts incl. Dokumentation
 Mit dem folgenden Befehl lässt sich das ganze Projekt von grundauf neu übersetzen incl.
